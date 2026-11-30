@@ -1,0 +1,39 @@
+<section style="font-family:Segoe UI,Arial,sans-serif;max-width:980px;margin:0 auto;padding:24px;color:#0f172a">
+  <div style="background:linear-gradient(120deg,#040816,#0b1b4d);color:#fff;border-radius:14px;padding:36px">
+    <h1 style="margin:0 0 8px;font-size:34px">Power BI Connector Pro</h1>
+    <p style="margin:0;font-size:18px;color:#cbd5e1">Connect Odoo to Microsoft Power BI: live datasets, embedded reports with row-level security, AI answers, and monitoring that keeps both sides in agreement.</p>
+  </div>
+
+  <h2 style="margin-top:34px">Why teams choose it</h2>
+  <ul style="line-height:1.9;font-size:16px">
+    <li><b>Any model, no code:</b> pick an Odoo model, tick the fields, publish. Related fields, measures (DAX) and relationships included.</li>
+    <li><b>Always current:</b> scheduled sync, real-time sync on create / edit / delete, and an OData feed for Power BI Desktop.</li>
+    <li><b>Reports inside Odoo:</b> embed reports and dashboards, add them to the menu, open them from any record filtered on that record.</li>
+    <li><b>Secure:</b> user and group restrictions, row-level security wizard built from your Odoo access rules, per-company connections.</li>
+    <li><b>Ask your data:</b> type a question, get DAX, a table and a chart. Works with any OpenAI-compatible model.</li>
+    <li><b>Trustworthy numbers:</b> daily reconciliation of row counts and totals, automatic re-sync on mismatch, capacity and size warnings.</li>
+    <li><b>Ready in one click:</b> templates for Sales, Purchase, Inventory, Accounting, POS, HR, CRM, Manufacturing and Projects, plus star-schema versions of Sales, Inventory, HR and Accounting.</li>
+    <li><b>Alerts where you work:</b> KPI alerts to Odoo, Teams, Slack, Discord, WhatsApp (Cloud API) or any webhook.</li>
+    <li><b>Safe changes:</b> versioned dataset backups with restore, PBIX report backups, setup export / import.</li>
+    <li><b>Microsoft Fabric:</b> send data to Eventhouse / KQL databases.</li>
+  </ul>
+
+  <h2>Feature overview</h2>
+  <table style="width:100%;border-collapse:collapse;font-size:15px">
+    <tr style="background:#f1f5f9"><th style="text-align:left;padding:8px">Area</th><th style="text-align:left;padding:8px">What you get</th></tr>
+    <tr><td style="padding:8px;border-top:1px solid #e2e8f0"><b>Data</b></td><td style="padding:8px;border-top:1px solid #e2e8f0">Push datasets in 10k batches, smart / append / full modes, snapshots with history, column masking, currency conversion, Calendar table with fiscal year</td></tr>
+    <tr><td style="padding:8px;border-top:1px solid #e2e8f0"><b>Reports</b></td><td style="padding:8px;border-top:1px solid #e2e8f0">Embedded view with token refresh, clone and rebind, e-mail subscriptions (PDF / PNG / PPTX)</td></tr>
+    <tr><td style="padding:8px;border-top:1px solid #e2e8f0"><b>Control</b></td><td style="padding:8px;border-top:1px solid #e2e8f0">Sync log, retries on throttling, capacities and size limits, reconciliation, backups</td></tr>
+    <tr><td style="padding:8px;border-top:1px solid #e2e8f0"><b>Intelligence</b></td><td style="padding:8px;border-top:1px solid #e2e8f0">Ask Your Data (AI), KPI alerts, semantic model refresh schedules</td></tr>
+  </table>
+
+  <h2>Requirements</h2>
+  <ul style="line-height:1.8">
+    <li>A Microsoft Entra (Azure AD) app registration with Power BI API permissions, allowed in the Power BI tenant settings.</li>
+    <li>Python package <code>requests</code>. Embedded viewing loads Microsoft's <code>powerbi-client</code> script from a CDN (address configurable).</li>
+    <li>Report export and some Fabric features need Premium / Fabric / Embedded capacity. Ask Your Data needs your own LLM API key.</li>
+  </ul>
+
+  <h2>Support</h2>
+  <p>Technoverse Systems &middot; <a href="https://technoversesystems.com">technoversesystems.com</a> &middot; sales@technoversesystems.com</p>
+</section>

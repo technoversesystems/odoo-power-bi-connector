@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="powerbi_connection_view_list" model="ir.ui.view">
+        <field name="name">powerbi.connection.list</field>
+        <field name="model">powerbi.connection</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="tenant_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="state" widget="badge" decoration-success="state == 'ok'" decoration-danger="state == 'error'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="powerbi_connection_view_form" model="ir.ui.view">
+        <field name="name">powerbi.connection.form</field>
+        <field name="model">powerbi.connection</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_test_connection" type="object" string="Test Connection" class="btn-primary"/>
+                    <button name="action_sync_workspaces" type="object" string="Sync Workspaces" invisible="state != 'ok'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_workspaces" type="object" class="oe_stat_button" icon="fa-folder-open">
+                            <field name="workspace_count" widget="statinfo" string="Workspaces"/>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name" placeholder="e.g. Company Power BI"/></h1></div>
+                    <group>
+                        <group string="Azure app (service principal)">
+                            <field name="tenant_id"/>
+                            <field name="client_id"/>
+                            <field name="client_secret" password="True"/>
+                        </group>
+                        <group string="Options">
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="max_retries"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-danger" role="alert" invisible="state != 'error'">
+                        <field name="last_error"/>
+                    </div>
+                    <div class="alert alert-info" role="alert">
+                        Register an app in Microsoft Entra ID (Azure AD), create a client secret, allow service principals to use
+                        Power BI APIs in the Power BI admin portal, and add the app as Member of the workspaces it must use.
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="powerbi_connection_action" model="ir.actions.act_window">
+        <field name="name">Connections</field>
+        <field name="res_model">powerbi.connection</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Connect Odoo to Power BI</p></field>
+    </record>
+</odoo>

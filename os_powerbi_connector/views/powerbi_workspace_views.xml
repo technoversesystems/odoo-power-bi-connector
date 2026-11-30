@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="powerbi_workspace_view_list" model="ir.ui.view">
+        <field name="name">powerbi.workspace.list</field>
+        <field name="model">powerbi.workspace</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="connection_id"/>
+                <field name="pbi_id" optional="hide"/>
+                <field name="dedicated_capacity"/>
+                <field name="synced" widget="boolean_toggle" readonly="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="powerbi_workspace_view_form" model="ir.ui.view">
+        <field name="name">powerbi.workspace.form</field>
+        <field name="model">powerbi.workspace</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_create_in_powerbi" type="object" string="Create in Power BI" class="btn-primary" invisible="pbi_id"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <field name="connection_id"/>
+                        <field name="pbi_id"/>
+                        <field name="dedicated_capacity"/>
+                        <field name="synced"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="powerbi_workspace_action" model="ir.actions.act_window">
+        <field name="name">Workspaces</field>
+        <field name="res_model">powerbi.workspace</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

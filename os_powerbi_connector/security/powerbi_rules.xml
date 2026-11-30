@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_powerbi_report_user" model="ir.rule">
+        <field name="name">Power BI reports: allowed users and groups</field>
+        <field name="model_id" ref="model_powerbi_report"/>
+        <field name="groups" eval="[(4, ref('group_powerbi_user'))]"/>
+        <field name="domain_force">['|', '|', ('restrict_access', '=', False), ('user_ids', 'in', user.id), ('group_ids', 'in', user.all_group_ids.ids)]</field>
+    </record>
+    <record id="rule_powerbi_report_manager" model="ir.rule">
+        <field name="name">Power BI reports: managers see all</field>
+        <field name="model_id" ref="model_powerbi_report"/>
+        <field name="groups" eval="[(4, ref('group_powerbi_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <record id="rule_powerbi_connection_company" model="ir.rule">
+        <field name="name">Power BI connection: own companies only</field>
+        <field name="model_id" ref="model_powerbi_connection"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_powerbi_workspace_company" model="ir.rule">
+        <field name="name">Power BI workspace: own companies only</field>
+        <field name="model_id" ref="model_powerbi_workspace"/>
+        <field name="domain_force">['|', ('connection_id.company_id', '=', False), ('connection_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_powerbi_dataset_company" model="ir.rule">
+        <field name="name">Power BI dataset: own companies only</field>
+        <field name="model_id" ref="model_powerbi_dataset"/>
+        <field name="domain_force">['|', ('connection_id.company_id', '=', False), ('connection_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_powerbi_report_company" model="ir.rule">
+        <field name="name">Power BI report: own companies only</field>
+        <field name="model_id" ref="model_powerbi_report"/>
+        <field name="domain_force">['|', ('connection_id.company_id', '=', False), ('connection_id.company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

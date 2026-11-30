@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="os_powerbi_connector.PowerbiReport" owl="1">
+        <div class="o_powerbi_report d-flex flex-column h-100">
+            <div t-if="state.loading" class="p-4 text-muted"><i class="fa fa-spinner fa-spin me-2"/>Loading Power BI report...</div>
+            <div t-if="state.error" class="alert alert-danger m-3" role="alert" t-esc="state.error"/>
+            <div t-ref="container" class="flex-grow-1" style="min-height: 600px; border: 0;"/>
+        </div>
+    </t>
+</templates>

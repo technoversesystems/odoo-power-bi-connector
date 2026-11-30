@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_powerbi_root" name="Power BI" web_icon="os_powerbi_connector,static/description/icon.png"
+              groups="group_powerbi_user" sequence="90"/>
+    <menuitem id="menu_powerbi_config" name="Configuration" parent="menu_powerbi_root" sequence="90"
+              groups="group_powerbi_manager"/>
+    <menuitem id="menu_powerbi_connection" parent="menu_powerbi_config" action="powerbi_connection_action" sequence="10"/>
+    <menuitem id="menu_powerbi_workspace" parent="menu_powerbi_config" action="powerbi_workspace_action" sequence="20"/>
+    <menuitem id="menu_powerbi_reports" name="Reports" parent="menu_powerbi_root" sequence="5" groups="group_powerbi_user"/>
+    <menuitem id="menu_powerbi_report_list" name="All Reports" parent="menu_powerbi_reports" action="powerbi_report_action"
+              sequence="1" groups="group_powerbi_manager"/>
+    <menuitem id="menu_powerbi_dataset" name="Datasets" parent="menu_powerbi_root" action="powerbi_dataset_action" sequence="10"
+              groups="group_powerbi_manager"/>
+    <menuitem id="menu_powerbi_log" name="Sync Log" parent="menu_powerbi_root" action="powerbi_log_action" sequence="80"
+              groups="group_powerbi_manager"/>
+</odoo>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="cron_powerbi_scheduled_sync" model="ir.cron">
+        <field name="name">Power BI: scheduled dataset sync</field>
+        <field name="model_id" ref="model_powerbi_dataset"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_sync()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="numbercall">-1</field>
+    </record>
+    <record id="cron_powerbi_realtime" model="ir.cron">
+        <field name="name">Power BI: real-time changes</field>
+        <field name="model_id" ref="model_powerbi_queue"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_process()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+        <field name="numbercall">-1</field>
+    </record>
+    <record id="cron_powerbi_alerts" model="ir.cron">
+        <field name="name">Power BI: KPI alerts</field>
+        <field name="model_id" ref="model_powerbi_alert"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_check()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="numbercall">-1</field>
+    </record>
+    <record id="cron_powerbi_model_refresh" model="ir.cron">
+        <field name="name">Power BI: semantic model refresh</field>
+        <field name="model_id" ref="model_powerbi_semantic_model"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_refresh()</field>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+        <field name="numbercall">-1</field>
+    </record>
+    <record id="cron_powerbi_subscriptions" model="ir.cron">
+        <field name="name">Power BI: report email subscriptions</field>
+        <field name="model_id" ref="model_powerbi_subscription"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_send()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="numbercall">-1</field>
+    </record>
+    <record id="cron_powerbi_reconcile" model="ir.cron">
+        <field name="name">Power BI: daily reconciliation</field>
+        <field name="model_id" ref="model_powerbi_dataset"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_reconcile()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+    </record>
+    <record id="cron_powerbi_backup" model="ir.cron">
+        <field name="name">Power BI: weekly setup backup</field>
+        <field name="model_id" ref="model_powerbi_dataset"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_backup()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">weeks</field>
+        <field name="numbercall">-1</field>
+    </record>
+</odoo>

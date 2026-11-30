@@ -1,0 +1,34 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_powerbi_connection_manager,powerbi.connection manager,model_powerbi_connection,group_powerbi_manager,1,1,1,1
+access_powerbi_connection_user,powerbi.connection user,model_powerbi_connection,group_powerbi_user,1,0,0,0
+access_powerbi_workspace_manager,powerbi.workspace manager,model_powerbi_workspace,group_powerbi_manager,1,1,1,1
+access_powerbi_workspace_user,powerbi.workspace user,model_powerbi_workspace,group_powerbi_user,1,0,0,0
+access_powerbi_log_manager,powerbi.log manager,model_powerbi_log,group_powerbi_manager,1,0,0,1
+access_powerbi_dataset_manager,powerbi.dataset manager,model_powerbi_dataset,group_powerbi_manager,1,1,1,1
+access_powerbi_dataset_user,powerbi.dataset user,model_powerbi_dataset,group_powerbi_user,1,0,0,0
+access_powerbi_table_manager,powerbi.table manager,model_powerbi_table,group_powerbi_manager,1,1,1,1
+access_powerbi_table_user,powerbi.table user,model_powerbi_table,group_powerbi_user,1,0,0,0
+access_powerbi_column_manager,powerbi.column manager,model_powerbi_column,group_powerbi_manager,1,1,1,1
+access_powerbi_column_user,powerbi.column user,model_powerbi_column,group_powerbi_user,1,0,0,0
+access_powerbi_measure_manager,powerbi.measure manager,model_powerbi_measure,group_powerbi_manager,1,1,1,1
+access_powerbi_measure_user,powerbi.measure user,model_powerbi_measure,group_powerbi_user,1,0,0,0
+access_powerbi_relationship_manager,powerbi.relationship manager,model_powerbi_relationship,group_powerbi_manager,1,1,1,1
+access_powerbi_relationship_user,powerbi.relationship user,model_powerbi_relationship,group_powerbi_user,1,0,0,0
+access_powerbi_queue_system,powerbi.queue system,model_powerbi_queue,base.group_system,1,1,1,1
+access_powerbi_report_manager,powerbi.report manager,model_powerbi_report,group_powerbi_manager,1,1,1,1
+access_powerbi_report_user,powerbi.report user,model_powerbi_report,group_powerbi_user,1,0,0,0
+access_powerbi_template_wizard,powerbi.template.wizard,model_powerbi_template_wizard,group_powerbi_manager,1,1,1,1
+access_powerbi_alert_manager,powerbi.alert manager,model_powerbi_alert,group_powerbi_manager,1,1,1,1
+access_powerbi_alert_user,powerbi.alert user,model_powerbi_alert,group_powerbi_user,1,0,0,0
+access_powerbi_eventhouse_manager,powerbi.eventhouse manager,model_powerbi_eventhouse,group_powerbi_manager,1,1,1,1
+access_powerbi_kql_database_manager,powerbi.kql.database manager,model_powerbi_kql_database,group_powerbi_manager,1,1,1,1
+access_powerbi_semantic_model_manager,powerbi.semantic.model manager,model_powerbi_semantic_model,group_powerbi_manager,1,1,1,1
+access_powerbi_subscription_manager,powerbi.subscription manager,model_powerbi_subscription,group_powerbi_manager,1,1,1,1
+access_powerbi_clone_wizard,powerbi.clone.wizard,model_powerbi_clone_wizard,group_powerbi_manager,1,1,1,1
+access_powerbi_import_wizard,powerbi.import.wizard,model_powerbi_import_wizard,group_powerbi_manager,1,1,1,1
+access_powerbi_recon_manager,powerbi.recon manager,model_powerbi_recon,group_powerbi_manager,1,1,1,1
+access_powerbi_recon_user,powerbi.recon user,model_powerbi_recon,group_powerbi_user,1,0,0,0
+access_powerbi_rls_wizard,powerbi.rls.wizard,model_powerbi_rls_wizard,group_powerbi_manager,1,1,1,1
+access_powerbi_ask_manager,powerbi.ask manager,model_powerbi_ask,group_powerbi_manager,1,1,1,1
+access_powerbi_backup_manager,powerbi.backup manager,model_powerbi_backup,group_powerbi_manager,1,1,1,1
+access_powerbi_capacity_manager,powerbi.capacity manager,model_powerbi_capacity,group_powerbi_manager,1,1,1,1

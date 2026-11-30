@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="powerbi_log_view_list" model="ir.ui.view">
+        <field name="name">powerbi.log.list</field>
+        <field name="model">powerbi.log</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0" decoration-danger="status == 'error'">
+                <field name="create_date" string="When"/>
+                <field name="connection_id"/>
+                <field name="operation"/>
+                <field name="status" widget="badge" decoration-success="status == 'ok'" decoration-danger="status == 'error'"/>
+                <field name="rows" sum="Rows"/>
+                <field name="duration"/>
+                <field name="attempts" optional="hide"/>
+                <field name="message" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="powerbi_log_view_search" model="ir.ui.view">
+        <field name="name">powerbi.log.search</field>
+        <field name="model">powerbi.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="operation"/>
+                <field name="connection_id"/>
+                <filter name="failed" string="Failed" domain="[('status', '=', 'error')]"/>
+                <group>
+                    <filter name="by_status" string="Status" context="{'group_by': 'status'}"/>
+                    <filter name="by_connection" string="Connection" context="{'group_by': 'connection_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="powerbi_log_view_graph" model="ir.ui.view">
+        <field name="name">powerbi.log.graph</field>
+        <field name="model">powerbi.log</field>
+        <field name="arch" type="xml">
+            <graph type="bar" stacked="1">
+                <field name="create_date" interval="day"/>
+                <field name="status"/>
+                <field name="rows" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="powerbi_log_view_pivot" model="ir.ui.view">
+        <field name="name">powerbi.log.pivot</field>
+        <field name="model">powerbi.log</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="connection_id" type="row"/>
+                <field name="status" type="col"/>
+                <field name="rows" type="measure"/>
+                <field name="duration" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="powerbi_log_action" model="ir.actions.act_window">
+        <field name="name">Sync Log</field>
+        <field name="res_model">powerbi.log</field>
+        <field name="view_mode">tree,graph,pivot</field>
+    </record>
+</odoo>

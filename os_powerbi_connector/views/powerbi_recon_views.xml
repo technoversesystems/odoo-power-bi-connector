@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="powerbi_recon_list" model="ir.ui.view">
+        <field name="name">powerbi.recon.list</field>
+        <field name="model">powerbi.recon</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0" decoration-danger="state in ('mismatch','error')" decoration-warning="state == 'fixed' or capacity == 'warn'" decoration-success="state == 'ok'">
+                <field name="checked_at"/>
+                <field name="dataset_id"/>
+                <field name="table_id"/>
+                <field name="odoo_rows"/>
+                <field name="pbi_rows"/>
+                <field name="row_diff"/>
+                <field name="sum_column"/>
+                <field name="odoo_sum"/>
+                <field name="pbi_sum"/>
+                <field name="state" widget="badge"/>
+                <field name="capacity" widget="badge"/>
+                <field name="message" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+    <record id="powerbi_recon_action" model="ir.actions.act_window">
+        <field name="name">Data Reconciliation</field>
+        <field name="res_model">powerbi.recon</field>
+        <field name="view_mode">tree</field>
+    </record>
+    <menuitem id="menu_powerbi_recon" name="Reconciliation" parent="menu_powerbi_root" action="powerbi_recon_action"
+              sequence="70" groups="group_powerbi_manager"/>
+
+    <record id="powerbi_dataset_form_recon" model="ir.ui.view">
+        <field name="name">powerbi.dataset.form.recon</field>
+        <field name="model">powerbi.dataset</field>
+        <field name="inherit_id" ref="powerbi_dataset_view_form"/>
+        <field name="arch" type="xml">
+            <button name="action_update_schema" position="after">
+                <button name="action_reconcile" type="object" string="Check Data Match" invisible="state != 'published' or target == 'kql'"/>
+            </button>
+            <page name="relationships" position="after">
+                <page string="Reconciliation" name="recon">
+                    <group>
+                        <field name="recon_auto"/>
+                        <field name="recon_autofix"/>
+                        <field name="row_limit"/>
+                        <field name="size_limit_mb"/>
+                        <field name="est_size_mb"/>
+                        <field name="recon_state"/>
+                    </group>
+                    <field name="recon_ids" readonly="1" limit="20">
+                        <tree decoration-danger="state in ('mismatch','error')" decoration-success="state == 'ok'">
+                            <field name="checked_at"/>
+                            <field name="table_id"/>
+                            <field name="odoo_rows"/>
+                            <field name="pbi_rows"/>
+                            <field name="odoo_sum"/>
+                            <field name="pbi_sum"/>
+                            <field name="state" widget="badge"/>
+                            <field name="capacity" widget="badge"/>
+                        </tree>
+                    </field>
+                </page>
+            </page>
+        </field>
+    </record>
+</odoo>

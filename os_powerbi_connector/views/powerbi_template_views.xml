@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="powerbi_template_wizard_view_form" model="ir.ui.view">
+        <field name="name">powerbi.template.wizard.form</field>
+        <field name="model">powerbi.template.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create Dataset from Template">
+                <group>
+                    <field name="template" widget="radio"/>
+                    <field name="workspace_id" options="{'no_create': True}"/>
+                    <field name="with_calendar"/>
+                    <field name="publish"/>
+                </group>
+                <div class="text-muted">Tables, columns, relationships and DAX measures are created for you; fields that do
+                    not exist in your Odoo are skipped. You can change everything afterwards.</div>
+                <footer>
+                    <button name="action_create" type="object" string="Create" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="powerbi_template_wizard_action" model="ir.actions.act_window">
+        <field name="name">Create from Template</field>
+        <field name="res_model">powerbi.template.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="powerbi_alert_view_list" model="ir.ui.view">
+        <field name="name">powerbi.alert.list</field>
+        <field name="model">powerbi.alert</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="model_id"/>
+                <field name="aggregate"/>
+                <field name="period"/>
+                <field name="operator"/>
+                <field name="threshold"/>
+                <field name="last_value"/>
+                <field name="last_alert"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="powerbi_alert_view_form" model="ir.ui.view">
+        <field name="name">powerbi.alert.form</field>
+        <field name="model">powerbi.alert</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_check" type="object" string="Check Now" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="e.g. Daily sales below target"/></h1></div>
+                    <group>
+                        <group string="Measure">
+                            <field name="model_id" options="{'no_create': True}"/>
+                            <field name="model_name" invisible="1"/>
+                            <field name="aggregate"/>
+                            <field name="field_name" invisible="aggregate != 'sum'" required="aggregate == 'sum'"
+                                   placeholder="e.g. amount_untaxed"/>
+                            <field name="period"/>
+                            <field name="date_field" invisible="period == 'all'"/>
+                        </group>
+                        <group string="Alert when">
+                            <field name="operator"/>
+                            <field name="threshold"/>
+                            <field name="user_ids" widget="many2many_tags"/>
+                            <field name="webhook_url"/>
+                            <field name="webhook_format"/>
+                            <field name="wa_phone_id"/>
+                            <field name="wa_to"/>
+                            <field name="wa_token" password="True" groups="base.group_system"/>
+                            <field name="last_value"/>
+                            <field name="last_alert"/>
+                        </group>
+                    </group>
+                    <label for="domain"/>
+                    <field name="domain" widget="domain" options="{'model': 'model_name', 'in_dialog': true}"/>
+                </sheet>
+                <div class="oe_chatter"><field name="message_follower_ids"/><field name="message_ids"/></div>
+            </form>
+        </field>
+    </record>
+
+    <record id="powerbi_alert_action" model="ir.actions.act_window">
+        <field name="name">KPI Alerts</field>
+        <field name="res_model">powerbi.alert</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_powerbi_template" name="Create from Template" parent="menu_powerbi_root"
+              action="powerbi_template_wizard_action" sequence="11" groups="group_powerbi_manager"/>
+    <menuitem id="menu_powerbi_alert" name="KPI Alerts" parent="menu_powerbi_root"
+              action="powerbi_alert_action" sequence="20" groups="group_powerbi_manager"/>
+</odoo>

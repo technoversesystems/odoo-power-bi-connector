@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- semantic models -->
+    <record id="powerbi_semantic_model_view_list" model="ir.ui.view">
+        <field name="name">powerbi.semantic.model.list</field>
+        <field name="model">powerbi.semantic.model</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="workspace_id"/>
+                <field name="is_refreshable"/>
+                <field name="auto_refresh" widget="boolean_toggle"/>
+                <field name="last_status"/>
+                <field name="last_refresh"/>
+                <button name="action_refresh" type="object" string="Refresh Now" icon="fa-refresh" class="btn-link" invisible="not is_refreshable"/>
+            </tree>
+        </field>
+    </record>
+    <record id="powerbi_semantic_model_view_form" model="ir.ui.view">
+        <field name="name">powerbi.semantic.model.form</field>
+        <field name="model">powerbi.semantic.model</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_refresh" type="object" string="Refresh Now" class="btn-primary" invisible="not is_refreshable"/>
+                    <button name="action_history" type="object" string="Refresh History"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="workspace_id"/>
+                            <field name="pbi_id"/>
+                            <field name="is_refreshable"/>
+                        </group>
+                        <group>
+                            <field name="auto_refresh"/>
+                            <field name="refresh_hours" invisible="not auto_refresh"/>
+                            <field name="next_refresh" invisible="not auto_refresh"/>
+                            <field name="last_status"/>
+                            <field name="last_refresh"/>
+                        </group>
+                    </group>
+                    <field name="history" class="font-monospace"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="powerbi_semantic_model_action" model="ir.actions.act_window">
+        <field name="name">Semantic Models</field>
+        <field name="res_model">powerbi.semantic.model</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="powerbi_workspace_view_form_models" model="ir.ui.view">
+        <field name="name">powerbi.workspace.form.models</field>
+        <field name="model">powerbi.workspace</field>
+        <field name="inherit_id" ref="powerbi_workspace_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_sync_semantic_models" type="object" string="Sync Semantic Models" invisible="not pbi_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- report: clone + subscriptions -->
+    <record id="powerbi_clone_wizard_view_form" model="ir.ui.view">
+        <field name="name">powerbi.clone.wizard.form</field>
+        <field name="model">powerbi.clone.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Clone Report">
+                <group>
+                    <field name="report_id" readonly="1"/>
+                    <field name="name"/>
+                    <field name="workspace_id"/>
+                    <field name="dataset_id"/>
+                </group>
+                <footer>
+                    <button name="action_clone" type="object" string="Clone" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="powerbi_clone_wizard_action" model="ir.actions.act_window">
+        <field name="name">Clone Report</field>
+        <field name="res_model">powerbi.clone.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="powerbi_report_view_form_pro" model="ir.ui.view">
+        <field name="name">powerbi.report.form.pro</field>
+        <field name="model">powerbi.report</field>
+        <field name="inherit_id" ref="powerbi_report_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="%(powerbi_clone_wizard_action)d" type="action" string="Clone"
+                        context="{'default_report_id': id, 'default_name': name + ' (copy)', 'default_workspace_id': workspace_id}"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Email Subscriptions" name="subscriptions">
+                    <field name="subscription_ids">
+                        <tree editable="bottom">
+                            <field name="file_format"/>
+                            <field name="interval"/>
+                            <field name="user_ids" widget="many2many_tags"/>
+                            <field name="next_send"/>
+                            <field name="last_sent"/>
+                            <field name="active" widget="boolean_toggle"/>
+                            <button name="action_send" type="object" string="Send Now" icon="fa-paper-plane" class="btn-link"/>
+                        </tree>
+                    </field>
+                    <div class="text-muted">Exporting reports to files needs a Premium, Fabric or Embedded capacity in Power BI.</div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- tables / columns: snapshot, masking, currency -->
+    <record id="powerbi_table_view_form_pro" model="ir.ui.view">
+        <field name="name">powerbi.table.form.pro</field>
+        <field name="model">powerbi.table</field>
+        <field name="inherit_id" ref="powerbi_table_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='sync_mode']" position="after">
+                <field name="snapshot" invisible="kind == 'calendar'"/>
+            </xpath>
+            <xpath expr="//field[@name='date_only']" position="after">
+                <field name="mask" optional="show"/>
+                <field name="currency_id" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- configuration export / import -->
+    <record id="powerbi_dataset_view_form_pro" model="ir.ui.view">
+        <field name="name">powerbi.dataset.form.pro</field>
+        <field name="model">powerbi.dataset</field>
+        <field name="inherit_id" ref="powerbi_dataset_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_export_config" type="object" string="Export Setup"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="powerbi_import_wizard_view_form" model="ir.ui.view">
+        <field name="name">powerbi.import.wizard.form</field>
+        <field name="model">powerbi.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import Dataset Setup">
+                <group>
+                    <field name="file"/>
+                    <field name="workspace_id"/>
+                </group>
+                <footer>
+                    <button name="action_import" type="object" string="Import" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="powerbi_import_wizard_action" model="ir.actions.act_window">
+        <field name="name">Import Dataset Setup</field>
+        <field name="res_model">powerbi.import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_powerbi_semantic_model" name="Semantic Models" parent="menu_powerbi_root"
+              action="powerbi_semantic_model_action" sequence="12" groups="group_powerbi_manager"/>
+    <menuitem id="menu_powerbi_import" name="Import Dataset Setup" parent="menu_powerbi_config"
+              action="powerbi_import_wizard_action" sequence="40"/>
+</odoo>

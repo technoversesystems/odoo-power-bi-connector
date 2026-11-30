@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="powerbi_backup_list" model="ir.ui.view">
+        <field name="name">powerbi.backup.list</field>
+        <field name="model">powerbi.backup</field>
+        <field name="arch" type="xml">
+            <tree create="0">
+                <field name="create_date"/>
+                <field name="name"/>
+                <field name="kind"/>
+                <field name="reason"/>
+                <field name="user_id"/>
+                <button name="action_download" type="object" string="Download" icon="fa-download"/>
+                <button name="action_restore" type="object" string="Restore" icon="fa-undo" invisible="kind != 'dataset'"
+                        confirm="Creates a new dataset from this version. The current one is not changed."/>
+            </tree>
+        </field>
+    </record>
+    <record id="powerbi_backup_action" model="ir.actions.act_window">
+        <field name="name">Backups</field>
+        <field name="res_model">powerbi.backup</field>
+        <field name="view_mode">tree</field>
+    </record>
+    <menuitem id="menu_powerbi_backup" name="Backups" parent="menu_powerbi_root" action="powerbi_backup_action"
+              sequence="75" groups="group_powerbi_manager"/>
+
+    <record id="powerbi_dataset_form_backup" model="ir.ui.view">
+        <field name="name">powerbi.dataset.form.backup</field>
+        <field name="model">powerbi.dataset</field>
+        <field name="inherit_id" ref="powerbi_dataset_view_form"/>
+        <field name="arch" type="xml">
+            <button name="action_update_schema" position="after">
+                <button name="action_backup" type="object" string="Back Up Setup" invisible="not id"/>
+            </button>
+            <page name="relationships" position="after">
+                <page string="Backups" name="backups">
+                    <group>
+                        <field name="backup_auto"/>
+                        <field name="backup_keep"/>
+                    </group>
+                    <field name="backup_ids" readonly="1"/>
+                </page>
+            </page>
+        </field>
+    </record>
+</odoo>

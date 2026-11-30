@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="powerbi_ask_form" model="ir.ui.view">
+        <field name="name">powerbi.ask.form</field>
+        <field name="model">powerbi.ask</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_ask" type="object" string="Ask" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_ask" type="object" string="Ask Again" invisible="state == 'draft'"/>
+                    <button name="action_run_query" type="object" string="Run Query" invisible="not dax"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="dataset_id"/>
+                        <field name="question" placeholder="Top 5 customers by revenue this year"/>
+                        <field name="explanation"/>
+                        <field name="error" invisible="not error" class="text-danger"/>
+                    </group>
+                    <field name="result_html"/>
+                    <group string="Generated DAX (editable)">
+                        <field name="dax" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="powerbi_ask_list" model="ir.ui.view">
+        <field name="name">powerbi.ask.list</field>
+        <field name="model">powerbi.ask</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="create_date"/>
+                <field name="question"/>
+                <field name="dataset_id"/>
+                <field name="user_id"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+    <record id="powerbi_ask_action" model="ir.actions.act_window">
+        <field name="name">Ask Your Data</field>
+        <field name="res_model">powerbi.ask</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <menuitem id="menu_powerbi_ask" name="Ask Your Data" parent="menu_powerbi_root" action="powerbi_ask_action"
+              sequence="4" groups="group_powerbi_manager"/>
+
+    <record id="powerbi_connection_form_ai" model="ir.ui.view">
+        <field name="name">powerbi.connection.form.ai</field>
+        <field name="model">powerbi.connection</field>
+        <field name="inherit_id" ref="powerbi_connection_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/*[last()]" position="after">
+                <group string="AI (Ask Your Data)">
+                    <field name="ai_url"/>
+                    <field name="ai_model"/>
+                    <field name="ai_key" password="True" groups="base.group_system"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

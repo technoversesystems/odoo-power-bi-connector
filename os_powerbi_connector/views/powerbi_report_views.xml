@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="powerbi_workspace_view_form_reports" model="ir.ui.view">
+        <field name="name">powerbi.workspace.form.reports</field>
+        <field name="model">powerbi.workspace</field>
+        <field name="inherit_id" ref="powerbi_workspace_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_sync_reports" type="object" string="Sync Reports" attrs="{'invisible': [('pbi_id', '=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="powerbi_report_view_list" model="ir.ui.view">
+        <field name="name">powerbi.report.list</field>
+        <field name="model">powerbi.report</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="kind" widget="badge"/>
+                <field name="workspace_id"/>
+                <field name="restrict_access"/>
+                <field name="rls_role" optional="show"/>
+                <field name="menu_id" optional="show"/>
+                <field name="view_count" optional="show"/>
+                <button name="action_open" type="object" string="Open" icon="fa-bar-chart" class="btn-link"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="powerbi_report_view_form" model="ir.ui.view">
+        <field name="name">powerbi.report.form</field>
+        <field name="model">powerbi.report</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open" type="object" string="Open Report" class="btn-primary"/>
+                    <button name="action_create_menu" type="object" string="Add to Menu" attrs="{'invisible': [('menu_id', '!=', False)]}"/>
+                    <button name="action_create_menu" type="object" string="Update Menu" attrs="{'invisible': [('menu_id', '=', False)]}"/>
+                    <button name="action_remove_menu" type="object" string="Remove Menu" attrs="{'invisible': [('menu_id', '=', False)]}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="kind"/>
+                            <field name="workspace_id"/>
+                            <field name="pbi_id"/>
+                            <field name="pbi_dataset_id"/>
+                        </group>
+                        <group>
+                            <field name="view_count"/>
+                            <field name="menu_id"/>
+                            <field name="parent_menu_id"/>
+                            <field name="show_filter_pane"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Access" name="access">
+                            <group>
+                                <field name="restrict_access"/>
+                                <field name="user_ids" widget="many2many_tags" attrs="{'invisible': [('restrict_access', '=', False)]}"/>
+                                <field name="group_ids" widget="many2many_tags" attrs="{'invisible': [('restrict_access', '=', False)]}"/>
+                            </group>
+                        </page>
+                        <page string="Row-level Security" name="rls">
+                            <group>
+                                <field name="rls_role" placeholder="e.g. SalesPerson"/>
+                                <field name="rls_identity" attrs="{'invisible': [('rls_role', '=', False)]}"/>
+                            </group>
+                            <div class="text-muted">In Power BI Desktop create the role with a filter such as
+                                [Salesperson Login] = USERPRINCIPALNAME(); Odoo sends the selected identity of the user opening the report.</div>
+                        </page>
+                        <page string="Open from Records" name="records">
+                            <group>
+                                <field name="model_id" options="{'no_create': True}"/>
+                                <field name="filter_field" attrs="{'invisible': [('model_id', '=', False)]}"/>
+                                <field name="filter_table" attrs="{'invisible': [('model_id', '=', False)]}"/>
+                                <field name="filter_column" attrs="{'invisible': [('model_id', '=', False)]}"/>
+                                <field name="binding_action_id" attrs="{'invisible': [('binding_action_id', '=', False)]}"/>
+                            </group>
+                            <div class="text-muted">Adds "Power BI: report" to the Action menu of the record's form, filtered on that record.</div>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="powerbi_report_action" model="ir.actions.act_window">
+        <field name="name">Reports</field>
+        <field name="res_model">powerbi.report</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Sync reports from a workspace</p></field>
+    </record>
+</odoo>

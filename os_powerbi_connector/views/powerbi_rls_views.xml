@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="powerbi_rls_wizard_form" model="ir.ui.view">
+        <field name="name">powerbi.rls.wizard.form</field>
+        <field name="model">powerbi.rls.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <p class="text-muted">Creates a UserAccess table from your Odoo users, prepares the DAX role filter and applies the role to the reports of this dataset.</p>
+                <group>
+                    <field name="dataset_id"/>
+                    <field name="table_id"/>
+                    <field name="auto"/>
+                    <field name="filter_column" attrs="{'invisible': [('auto', '!=', False)]}"/>
+                    <field name="identity" attrs="{'invisible': [('auto', '!=', False)]}"/>
+                    <field name="role"/>
+                    <field name="set_reports"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Set Up Security" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="powerbi_rls_wizard_action" model="ir.actions.act_window">
+        <field name="name">Row-Level Security</field>
+        <field name="res_model">powerbi.rls.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_dataset_id': active_id}</field>
+    </record>
+    <record id="powerbi_dataset_form_rls" model="ir.ui.view">
+        <field name="name">powerbi.dataset.form.rls</field>
+        <field name="model">powerbi.dataset</field>
+        <field name="inherit_id" ref="powerbi_dataset_view_form"/>
+        <field name="arch" type="xml">
+            <button name="action_update_schema" position="after">
+                <button name="%(powerbi_rls_wizard_action)d" type="action" string="Row-Level Security" attrs="{'invisible': [('id', '=', False)]}"/>
+            </button>
+            <page name="relationships" position="after">
+                <page string="Security" name="rls" attrs="{'invisible': [('rls_dax', '=', False)]}">
+                    <field name="rls_dax"/>
+                </page>
+            </page>
+        </field>
+    </record>
+</odoo>

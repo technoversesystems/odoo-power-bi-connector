@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="powerbi_capacity_list" model="ir.ui.view">
+        <field name="name">powerbi.capacity.list</field>
+        <field name="model">powerbi.capacity</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom" create="0">
+                <field name="name"/>
+                <field name="connection_id"/>
+                <field name="sku"/>
+                <field name="state"/>
+                <field name="region"/>
+                <field name="size_limit_mb"/>
+            </tree>
+        </field>
+    </record>
+    <record id="powerbi_capacity_action" model="ir.actions.act_window">
+        <field name="name">Capacities</field>
+        <field name="res_model">powerbi.capacity</field>
+        <field name="view_mode">tree</field>
+    </record>
+    <menuitem id="menu_powerbi_capacity" parent="menu_powerbi_config" action="powerbi_capacity_action" sequence="30"/>
+    <record id="powerbi_connection_form_capacity" model="ir.ui.view">
+        <field name="name">powerbi.connection.form.capacity</field>
+        <field name="model">powerbi.connection</field>
+        <field name="inherit_id" ref="powerbi_connection_view_form"/>
+        <field name="arch" type="xml">
+            <button name="action_sync_workspaces" position="after">
+                <button name="action_sync_capacities" type="object" string="Sync Capacities" attrs="{'invisible': [('state', '!=', 'ok')]}"/>
+            </button>
+        </field>
+    </record>
+</odoo>

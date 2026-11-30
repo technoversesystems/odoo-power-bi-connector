@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="powerbi_dataset_view_list" model="ir.ui.view">
+        <field name="name">powerbi.dataset.list</field>
+        <field name="model">powerbi.dataset</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="workspace_id"/>
+                <field name="last_sync"/>
+                <field name="state" widget="badge" decoration-success="state == 'published'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="powerbi_dataset_view_form" model="ir.ui.view">
+        <field name="name">powerbi.dataset.form</field>
+        <field name="model">powerbi.dataset</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_publish" type="object" string="Publish" class="btn-primary" attrs="{'invisible': [('state', '=', 'published')]}"/>
+                    <button name="action_sync" type="object" string="Sync Data Now" class="btn-primary" attrs="{'invisible': [('state', '!=', 'published')]}"/>
+                    <button name="action_update_schema" type="object" string="Update Schema" attrs="{'invisible': [('state', '!=', 'published')]}"/>
+                    <button name="action_unpublish" type="object" string="Delete from Power BI"
+                            confirm="Delete this dataset and its data in Power BI?" attrs="{'invisible': ['|', ('pbi_id', '=', False), ('target', '=', 'kql')]}"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="e.g. Sales Analysis"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="workspace_id"/>
+                            <field name="connection_id"/>
+                            <field name="target" widget="radio"/>
+                            <field name="kql_database_id" attrs="{'invisible': [('target', '!=', 'kql')], 'required': [('target', '=', 'kql')]}"/>
+                        </group>
+                        <group>
+                            <field name="pbi_id"/>
+                            <field name="last_sync"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Schedule &amp; Feed" name="schedule">
+                            <group>
+                                <group string="Scheduled sync">
+                                    <field name="auto_sync"/>
+                                    <label for="interval_number" string="Every" attrs="{'invisible': [('auto_sync', '=', False)]}"/>
+                                    <div class="o_row" attrs="{'invisible': [('auto_sync', '=', False)]}">
+                                        <field name="interval_number" class="oe_inline"/>
+                                        <field name="interval_type" class="oe_inline"/>
+                                    </div>
+                                    <field name="next_sync" attrs="{'invisible': [('auto_sync', '=', False)]}"/>
+                                </group>
+                                <group string="OData feed (Power BI Desktop, Excel)">
+                                    <field name="feed_enabled"/>
+                                    <field name="feed_user_id" attrs="{'invisible': [('feed_enabled', '=', False)]}"/>
+                                    <field name="feed_url" widget="CopyClipboardChar" attrs="{'invisible': [('feed_enabled', '=', False)]}"/>
+                                    <button name="action_new_feed_token" type="object" string="New feed link" class="btn-link"
+                                            confirm="The old link will stop working. Continue?" attrs="{'invisible': [('feed_enabled', '=', False)]}"/>
+                                </group>
+                            </group>
+                            <div class="text-muted" attrs="{'invisible': [('feed_enabled', '=', False)]}">
+                                Power BI Desktop: Get Data &gt; OData feed &gt; paste the link &gt; Anonymous. Excel: Data &gt; Get Data &gt; From OData Feed.
+                            </div>
+                        </page>
+                        <page string="Tables" name="tables">
+                            <field name="table_ids">
+                                <tree>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="kind" optional="hide"/>
+                                    <field name="model_id"/>
+                                    <field name="sync_mode"/>
+                                    <field name="realtime" widget="boolean_toggle"/>
+                                    <field name="last_sync"/>
+                                    <field name="last_rows"/>
+                                    <field name="active" widget="boolean_toggle"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Relationships" name="relationships">
+                            <field name="relationship_ids">
+                                <tree editable="bottom">
+                                    <field name="dataset_id" invisible="1"/>
+                                    <field name="from_table_id"/>
+                                    <field name="from_column"/>
+                                    <field name="to_table_id"/>
+                                    <field name="to_column"/>
+                                    <field name="both_directions"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter"><field name="message_follower_ids"/><field name="message_ids"/></div>
+            </form>
+        </field>
+    </record>
+
+    <record id="powerbi_table_view_form" model="ir.ui.view">
+        <field name="name">powerbi.table.form</field>
+        <field name="model">powerbi.table</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_add_stored_fields" type="object" string="Add All Fields" attrs="{'invisible': [('model_id', '=', False)]}"/>
+                    <button name="action_sync" type="object" string="Sync This Table" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="kind"/>
+                            <field name="model_id" options="{'no_create': True}" attrs="{'invisible': [('kind', '=', 'calendar')], 'required': [('kind', '=', 'model')]}"/>
+                            <field name="date_from" attrs="{'invisible': [('kind', '!=', 'calendar')]}"/>
+                            <field name="date_to" attrs="{'invisible': [('kind', '!=', 'calendar')]}"/>
+                            <field name="model_name" invisible="1"/>
+                            <field name="sync_mode"/>
+                            <field name="realtime"/>
+                        </group>
+                        <group>
+                            <field name="last_sync"/>
+                            <field name="last_rows"/>
+                            <field name="last_max_id"/>
+                        </group>
+                    </group>
+                    <label for="domain" attrs="{'invisible': [('kind', '=', 'calendar')]}"/>
+                    <field name="domain" widget="domain" options="{'model': 'model_name', 'in_dialog': true}" attrs="{'invisible': [('kind', '=', 'calendar')]}"/>
+                    <notebook>
+                        <page string="Columns" name="columns">
+                            <field name="column_ids">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="field_path"/>
+                                    <field name="name"/>
+                                    <field name="data_type"/>
+                                    <field name="many2one_as"/>
+                                    <field name="date_only" optional="show"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Measures (DAX)" name="measures">
+                            <field name="measure_ids">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="expression"/>
+                                    <field name="format_string"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="powerbi_dataset_action" model="ir.actions.act_window">
+        <field name="name">Datasets</field>
+        <field name="res_model">powerbi.dataset</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Send Odoo data to Power BI</p>
+            <p>Pick a workspace, add tables from any Odoo model, publish, then sync.</p></field>
+    </record>
+</odoo>

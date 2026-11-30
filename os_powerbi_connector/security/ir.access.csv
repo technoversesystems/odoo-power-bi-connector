@@ -1,0 +1,40 @@
+id,name,model_id,group_id/id,operation,domain
+access_powerbi_connection_manager,powerbi.connection manager,powerbi.connection,group_powerbi_manager,crud,
+access_powerbi_connection_user,powerbi.connection user,powerbi.connection,group_powerbi_user,r,
+access_powerbi_workspace_manager,powerbi.workspace manager,powerbi.workspace,group_powerbi_manager,crud,
+access_powerbi_workspace_user,powerbi.workspace user,powerbi.workspace,group_powerbi_user,r,
+access_powerbi_log_manager,powerbi.log manager,powerbi.log,group_powerbi_manager,rd,
+access_powerbi_dataset_manager,powerbi.dataset manager,powerbi.dataset,group_powerbi_manager,crud,
+access_powerbi_dataset_user,powerbi.dataset user,powerbi.dataset,group_powerbi_user,r,
+access_powerbi_table_manager,powerbi.table manager,powerbi.table,group_powerbi_manager,crud,
+access_powerbi_table_user,powerbi.table user,powerbi.table,group_powerbi_user,r,
+access_powerbi_column_manager,powerbi.column manager,powerbi.column,group_powerbi_manager,crud,
+access_powerbi_column_user,powerbi.column user,powerbi.column,group_powerbi_user,r,
+access_powerbi_measure_manager,powerbi.measure manager,powerbi.measure,group_powerbi_manager,crud,
+access_powerbi_measure_user,powerbi.measure user,powerbi.measure,group_powerbi_user,r,
+access_powerbi_relationship_manager,powerbi.relationship manager,powerbi.relationship,group_powerbi_manager,crud,
+access_powerbi_relationship_user,powerbi.relationship user,powerbi.relationship,group_powerbi_user,r,
+access_powerbi_queue_system,powerbi.queue system,powerbi.queue,base.group_system,crud,
+access_powerbi_report_manager,powerbi.report manager,powerbi.report,group_powerbi_manager,crud,
+access_powerbi_report_user,powerbi.report user,powerbi.report,group_powerbi_user,r,
+access_powerbi_template_wizard,powerbi.template.wizard,powerbi.template.wizard,group_powerbi_manager,crud,
+access_powerbi_alert_manager,powerbi.alert manager,powerbi.alert,group_powerbi_manager,crud,
+access_powerbi_alert_user,powerbi.alert user,powerbi.alert,group_powerbi_user,r,
+access_powerbi_eventhouse_manager,powerbi.eventhouse manager,powerbi.eventhouse,group_powerbi_manager,crud,
+access_powerbi_kql_database_manager,powerbi.kql.database manager,powerbi.kql.database,group_powerbi_manager,crud,
+access_powerbi_semantic_model_manager,powerbi.semantic.model manager,powerbi.semantic.model,group_powerbi_manager,crud,
+access_powerbi_subscription_manager,powerbi.subscription manager,powerbi.subscription,group_powerbi_manager,crud,
+access_powerbi_clone_wizard,powerbi.clone.wizard,powerbi.clone.wizard,group_powerbi_manager,crud,
+access_powerbi_import_wizard,powerbi.import.wizard,powerbi.import.wizard,group_powerbi_manager,crud,
+access_powerbi_recon_manager,powerbi.recon manager,powerbi.recon,group_powerbi_manager,crud,
+access_powerbi_recon_user,powerbi.recon user,powerbi.recon,group_powerbi_user,r,
+access_powerbi_rls_wizard,powerbi.rls.wizard,powerbi.rls.wizard,group_powerbi_manager,crud,
+access_powerbi_ask_manager,powerbi.ask manager,powerbi.ask,group_powerbi_manager,crud,
+access_powerbi_backup_manager,powerbi.backup manager,powerbi.backup,group_powerbi_manager,crud,
+access_powerbi_capacity_manager,powerbi.capacity manager,powerbi.capacity,group_powerbi_manager,crud,
+rule_powerbi_report_user,Power BI reports: allowed users and groups,powerbi.report,,crud,"['|', '|', ('restrict_access', '=', False), ('user_ids', 'in', user.id), ('group_ids', 'in', user.all_group_ids.ids)]"
+rule_powerbi_report_manager,Power BI reports: managers see all,powerbi.report,,crud,"[(1, '=', 1)]"
+rule_powerbi_connection_company,Power BI connection: own companies only,powerbi.connection,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_powerbi_workspace_company,Power BI workspace: own companies only,powerbi.workspace,,crud,"['|', ('connection_id.company_id', '=', False), ('connection_id.company_id', 'in', company_ids)]"
+rule_powerbi_dataset_company,Power BI dataset: own companies only,powerbi.dataset,,crud,"['|', ('connection_id.company_id', '=', False), ('connection_id.company_id', 'in', company_ids)]"
+rule_powerbi_report_company,Power BI report: own companies only,powerbi.report,,crud,"['|', ('connection_id.company_id', '=', False), ('connection_id.company_id', 'in', company_ids)]"
